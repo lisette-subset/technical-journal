@@ -1,7 +1,7 @@
 baseURL = "https://lisette-subset.github.io/technical-journal/"
 title = "Lisette's Technical Journal"
 theme = "hugo-book"
-languageCode = "en-us"
+locale = "en-US"
 enableGitInfo = true
 
 # (Optional but handy)
