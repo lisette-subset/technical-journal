@@ -10,6 +10,7 @@ enableGitInfo = true
   BookToC = true           # show table of contents
   BookSearch = true        # built-in search
   BookRepo = "https://github.com/lisette-subset/technical-journal"
+  BookPortableLinks = true # rewrite .md relative links to page URLs
 
 # Recommended for clean code blocks
 [markup]

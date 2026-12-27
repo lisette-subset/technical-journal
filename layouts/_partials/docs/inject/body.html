@@ -1,0 +1,2 @@
+{{- $previewJS := resources.Get "link-preview.js" | resources.Minify | resources.Fingerprint -}}
+<script defer src="{{ $previewJS.RelPermalink }}" integrity="{{ $previewJS.Data.Integrity }}"></script>

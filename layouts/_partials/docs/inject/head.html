@@ -1,0 +1,2 @@
+{{- $previewCSS := resources.Get "link-preview.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $previewCSS.RelPermalink }}" integrity="{{ $previewCSS.Data.Integrity }}">

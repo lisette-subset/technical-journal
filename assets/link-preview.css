@@ -1,0 +1,105 @@
+.link-preview-popover {
+  position: fixed;
+  z-index: 1000;
+  width: min(400px, calc(100vw - 24px));
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--body-background, #ffffff);
+  color: var(--body-font-color, #000000);
+  border: 1px solid var(--gray-200, #e9ecef);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  overflow: hidden;
+}
+
+.link-preview-popover.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.link-preview-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--gray-200, #e9ecef);
+  background: var(--gray-100, #f8f9fa);
+}
+
+.link-preview-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--body-font-color, #000000);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-preview-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--gray-500, #adb5bd);
+  font-family: monospace;
+}
+
+.link-preview-body {
+  padding: 10px 14px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.link-preview-body > :first-child {
+  margin-top: 0;
+}
+
+.link-preview-body > :last-child {
+  margin-bottom: 0;
+}
+
+.link-preview-body p,
+.link-preview-body ul,
+.link-preview-body ol {
+  margin: 0.45em 0;
+}
+
+.link-preview-body h1,
+.link-preview-body h2,
+.link-preview-body h3 {
+  font-size: 1em;
+  margin: 0.6em 0 0.3em;
+}
+
+.link-preview-body a {
+  color: var(--color-link, #0055bb);
+}
+
+.link-preview-thumb {
+  float: right;
+  max-width: 96px;
+  max-height: 96px;
+  margin: 0 0 8px 12px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.link-preview-url {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--gray-500, #adb5bd);
+  word-break: break-all;
+}
+
+.link-preview-loading {
+  color: var(--gray-500, #adb5bd);
+  font-style: italic;
+}
