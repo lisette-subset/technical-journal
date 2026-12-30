@@ -78,6 +78,25 @@ def convert_frontmatter(text: str, fallback_title: str) -> tuple[str, str]:
     return "\n".join(lines) + "\n\n", body
 
 
+def ensure_section_indexes(
+    content_root: pathlib.Path, section_dir: pathlib.Path, dry_run: bool
+) -> None:
+    """Create missing _index.md files for intermediate directories so Hugo nests them."""
+    rel_parts = section_dir.relative_to(content_root).parts
+    current = content_root
+    for part in rel_parts:
+        current = current / part
+        index_file = current / "_index.md"
+        if not index_file.exists():
+            title = part.replace("-", " ").replace("_", " ").title()
+            if dry_run:
+                print(f"[dry-run] Would create section index {index_file}")
+            else:
+                current.mkdir(parents=True, exist_ok=True)
+                index_file.write_text(f'---\ntitle: "{title}"\n---\n', encoding="utf-8")
+                print(f"  Created section index: {index_file}")
+
+
 def export_note(
     note_path: pathlib.Path,
     repo_root: pathlib.Path,
@@ -87,7 +106,9 @@ def export_note(
     dry_run: bool,
 ) -> None:
     """Export a single Dendron note and its referenced images to a Hugo Page Bundle."""
-    bundle_dir = repo_root / "content" / section / slug
+    content_root = repo_root / "content"
+    section_dir = content_root / section
+    bundle_dir = section_dir / slug
     raw_text = note_path.read_text(encoding="utf-8")
     fallback_title = slug.replace("-", " ").title()
     frontmatter, body = convert_frontmatter(raw_text, fallback_title)
@@ -135,11 +156,13 @@ def export_note(
     body = WIKI_IMAGE_RE.sub(replace_wiki_image, body)
 
     if dry_run:
+        ensure_section_indexes(content_root, section_dir, dry_run=True)
         print(f"[dry-run] Would write {bundle_dir / 'index.md'}")
         for src, dst in copies:
             print(f"[dry-run] Would copy {src} -> {dst}")
         return
 
+    ensure_section_indexes(content_root, section_dir, dry_run=False)
     bundle_dir.mkdir(parents=True, exist_ok=True)
     (bundle_dir / "index.md").write_text(frontmatter + body.lstrip("\n"), encoding="utf-8")
     for src, dst in copies:

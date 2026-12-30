@@ -1,3 +1,67 @@
+/* Gruvbox palette (light + dark) */
+:root,
+:root[data-theme="light"],
+:root[data-theme="auto"] {
+  --body-background: #fbf1c7;
+  --body-font-color: #3c3836;
+
+  --color-link: #076678;
+  --color-visited-link: #8f3f71;
+
+  --gray-100: #f2e5bc;
+  --gray-200: #d5c4a1;
+  --gray-500: #7c6f64;
+
+  --color-accent-default:   #7c6f64;
+  --color-accent-note:      #076678;
+  --color-accent-tip:       #79740e;
+  --color-accent-important: #8f3f71;
+  --color-accent-warning:   #b57614;
+  --color-accent-caution:   #9d0006;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --body-background: #282828;
+    --body-font-color: #ebdbb2;
+    --icon-filter: brightness(0) invert(1);
+
+    --color-link: #83a598;
+    --color-visited-link: #d3869b;
+
+    --gray-100: #32302f;
+    --gray-200: #504945;
+    --gray-500: #a89984;
+
+    --color-accent-default:   #a89984;
+    --color-accent-note:      #83a598;
+    --color-accent-tip:       #b8bb26;
+    --color-accent-important: #d3869b;
+    --color-accent-warning:   #fabd2f;
+    --color-accent-caution:   #fb4934;
+  }
+}
+
+:root[data-theme="dark"] {
+  --body-background: #282828;
+  --body-font-color: #ebdbb2;
+  --icon-filter: brightness(0) invert(1);
+
+  --color-link: #83a598;
+  --color-visited-link: #d3869b;
+
+  --gray-100: #32302f;
+  --gray-200: #504945;
+  --gray-500: #a89984;
+
+  --color-accent-default:   #a89984;
+  --color-accent-note:      #83a598;
+  --color-accent-tip:       #b8bb26;
+  --color-accent-important: #d3869b;
+  --color-accent-warning:   #fabd2f;
+  --color-accent-caution:   #fb4934;
+}
+
 /* Polished image presentation for technical notes and screenshots */
 .markdown img {
   display: block;
