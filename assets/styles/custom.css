@@ -62,6 +62,40 @@
   --color-accent-caution:   #fb4934;
 }
 
+/* Readable typography */
+body {
+  font-family: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Distinct, italicized blockquotes */
+.markdown blockquote {
+  background: var(--gray-100);
+  padding: 0.75rem 1.2rem;
+  font-style: italic;
+  border-radius: 6px;
+}
+
+.markdown blockquote::before {
+  background: var(--color-link);
+}
+
 /* Polished image presentation for technical notes and screenshots */
 .markdown img {
   display: block;
